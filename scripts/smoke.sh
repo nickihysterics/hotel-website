@@ -32,6 +32,11 @@ wait_for_app() {
 wait_for_app
 fetch home /
 fetch rooms /rooms.php
+fetch stay '/rooms.php?date_in=2096-02-28&date_out=2096-03-01'
+grep -q 'name="date_out" value="2096-03-01" min="2096-02-29"' "$work_dir/stay.html" || {
+  echo "Expected a minimum stay of one night across leap day"
+  exit 1
+}
 fetch services /services.php
 fetch guest-login /login.php
 fetch admin-login /admin/login.php

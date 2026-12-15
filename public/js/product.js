@@ -12,7 +12,7 @@
 
   document.querySelectorAll('[data-toggle-panel]').forEach(function (button) {
     button.addEventListener('click', function () {
-      var panel = document.querySelector(button.getAttribute('data-toggle-panel'));
+      const panel = document.querySelector(button.getAttribute('data-toggle-panel'));
       if (panel) {
         panel.hidden = false;
         panel.classList.toggle('show');
@@ -27,22 +27,22 @@
 
   // Предварительный итог помогает гостю, но окончательная сумма всегда считается PHP-сервисом.
   function updateCheckout() {
-    var accommodationNode = document.querySelector('[data-accommodation-total]');
-    var servicesNode = document.querySelector('[data-services-total]');
-    var grandNode = document.querySelector('[data-grand-total]');
+    const accommodationNode = document.querySelector('[data-accommodation-total]');
+    const servicesNode = document.querySelector('[data-services-total]');
+    const grandNode = document.querySelector('[data-grand-total]');
     if (!accommodationNode || !servicesNode || !grandNode) return;
 
-    var servicesTotal = 0;
+    let servicesTotal = 0;
     document.querySelectorAll('[data-price]:not(:disabled)').forEach(function (input) {
       servicesTotal += Number(input.dataset.price || 0) * Number(input.dataset.multiplier || 1) * Number(input.value || 0);
     });
-    var accommodation = Number(accommodationNode.dataset.accommodationTotal || 0);
+    const accommodation = Number(accommodationNode.dataset.accommodationTotal || 0);
     servicesNode.textContent = rubles(servicesTotal);
     grandNode.textContent = rubles(accommodation + servicesTotal);
   }
 
   document.querySelectorAll('[data-service-toggle]').forEach(function (checkbox) {
-    var input = document.getElementById(checkbox.dataset.serviceToggle);
+    const input = document.getElementById(checkbox.dataset.serviceToggle);
     if (!input) return;
     checkbox.addEventListener('change', function () {
       input.disabled = !checkbox.checked;
@@ -52,11 +52,43 @@
     input.addEventListener('input', updateCheckout);
   });
 
-  // Flash-сообщение исчезает после чтения и не занимает место до следующего перехода.
-  window.setTimeout(function () {
-    document.querySelectorAll('.site-flash').forEach(function (message) {
-      message.style.opacity = '0';
-      window.setTimeout(function () { message.remove(); }, 350);
+  updateCheckout();
+  const menu = document.querySelector(".menu-button");
+  if (menu) {
+    const panel = document.getElementById(menu.getAttribute("aria-controls"));
+    menu.hidden = false;
+    const toggle = open => {
+      menu.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("collapsed", !open);
+    };
+    toggle(false);
+    menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        toggle(false);
+        menu.focus();
+      }
     });
-  }, 5000);
+  }
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.pathname.replace(/index\.php$/, "") === location.pathname.replace(/index\.php$/, "")) {
+      link.setAttribute("aria-current", "page");
+      const group = link.closest("details");
+      if (group) group.open = true;
+    }
+  }
+  for (const form of document.querySelectorAll("form")) {
+    const arrival = form.elements.date_in;
+    const departure = form.elements.date_out;
+    if (!arrival || !departure) continue;
+    function setDepartureLimit() {
+      if (!arrival.valueAsDate || !arrival.validity.valid) return;
+      const next = arrival.valueAsDate;
+      next.setUTCDate(next.getUTCDate() + 1);
+      departure.min = next.toISOString().slice(0, 10);
+      if (!departure.value || departure.value < departure.min) departure.value = departure.min;
+    }
+    setDepartureLimit();
+    arrival.addEventListener("change", setDepartureLimit);
+  }
 }());

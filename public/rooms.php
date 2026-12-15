@@ -49,7 +49,7 @@ require __DIR__ . '/../templates/site/header.php';
   <section class="catalog-hero">
     <div class="product-container">
       <span class="eyebrow light">Прямое бронирование</span>
-      <h1>Найдите номер<br>для своей поездки</h1>
+      <h1>Номера и цены</h1>
       <p>Актуальная доступность, прозрачная цена и дополнительные услуги — без звонков и ожидания.</p>
     </div>
   </section>
@@ -57,7 +57,7 @@ require __DIR__ . '/../templates/site/header.php';
   <section class="product-container search-overlap">
     <form class="search-card" method="get">
       <label><span>Заезд</span><input type="date" name="date_in" value="<?= e($dateIn) ?>" min="<?= e(date('Y-m-d')) ?>" required></label>
-      <label><span>Выезд</span><input type="date" name="date_out" value="<?= e($dateOut) ?>" min="<?= e(date('Y-m-d', strtotime('+1 day'))) ?>" required></label>
+      <label><span>Выезд</span><input type="date" name="date_out" value="<?= e($dateOut) ?>" min="<?= e($start->modify('+1 day')->format('Y-m-d')) ?>" required></label>
       <label><span>Взрослые</span><select name="adults"><?php for ($i = 1; $i <= 6; ++$i): ?><option value="<?= $i ?>" <?= $adults === $i ? 'selected' : '' ?>><?= $i ?></option><?php endfor; ?></select></label>
       <label><span>Дети</span><select name="children"><?php for ($i = 0; $i <= 4; ++$i): ?><option value="<?= $i ?>" <?= $children === $i ? 'selected' : '' ?>><?= $i ?></option><?php endfor; ?></select></label>
       <button class="product-button" type="submit">Найти</button>
