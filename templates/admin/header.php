@@ -15,7 +15,8 @@ $roleLabels = ['admin' => 'Администратор', 'manager' => 'Менед
   <body class="admin-app">
     <aside class="admin-sidebar">
       <a class="admin-brand" href="/admin/"><span>H</span><strong>Hotel<small>Operations</small></strong></a>
-      <nav class="admin-nav">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="staff-menu" hidden>Разделы</button>
+      <nav class="admin-nav" id="staff-menu" aria-label="Панель сотрудников">
         <?php if ($auth->can('dashboard.view')): ?><a href="/admin/index.php">Обзор</a><?php endif; ?>
         <?php if ($auth->can('operations.manage')): ?><a href="/admin/operations.php">Операционный день</a><?php endif; ?>
         <?php if ($auth->can('bookings.manage')): ?><a href="/admin/bookings.php">Бронирования</a><?php endif; ?>
