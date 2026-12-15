@@ -14,3 +14,4 @@ coverage/
 .phpunit.result.cache
 .idea/
 .vscode/
+.agents/stack-context.md
