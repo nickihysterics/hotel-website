@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>Учебный проект: информационная система управления небольшим отелем</strong><br>
+  <strong>Учебный проект · Управление отелем</strong><br>
   Публичная витрина, онлайн-бронирование, личный кабинет и PMS в одном приложении
 </p>
 
@@ -10,11 +10,12 @@
 <h1 align="center">Hotel Website</h1>
 
 <p align="center">
-  Полноценный демонстрационный продукт на PHP 8.2 и MySQL<br>
+  Приложение на PHP 8.2 и MySQL<br>
   с шестью ролями, дополнительными услугами, оплатой, аналитикой и экспортом в Excel
 </p>
 
 <p align="center">
+  <a href="docs/design-system.md">Дизайн-система</a> ·
   <a href="docs/README.md">Документация</a> ·
   <a href="#интерфейс">Интерфейс</a> ·
   <a href="docs/architecture.md">Архитектура</a> ·
@@ -25,11 +26,11 @@
   <a href="docs/demo.md">Сценарий демонстрации</a>
 </p>
 
-![PHP](https://img.shields.io/badge/PHP-8.2-285a4c?style=flat-square&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-285a4c?style=flat-square&logo=mysql&logoColor=white)
-![Admin](https://img.shields.io/badge/PMS-Hotel_Operations-285a4c?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-Compose-285a4c?style=flat-square&logo=docker&logoColor=white)
-![CI](https://img.shields.io/github/actions/workflow/status/nickihysterics/hotel-website/ci.yml?branch=main&style=flat-square&label=CI&color=285a4c)
+![PHP](https://img.shields.io/badge/PHP-8.2-923f23?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-923f23?style=flat-square&logo=mysql&logoColor=white)
+![Admin](https://img.shields.io/badge/PMS-Hotel_Operations-923f23?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-Compose-923f23?style=flat-square&logo=docker&logoColor=white)
+![CI](https://img.shields.io/github/actions/workflow/status/nickihysterics/hotel-website/ci.yml?branch=main&style=flat-square&label=CI&color=923f23)
 
 ## О проекте
 
@@ -90,6 +91,15 @@ Hotel Website — единый цифровой контур небольшог�
     </td>
   </tr>
 </table>
+
+<details>
+<summary>Мобильные экраны</summary>
+<p align="center">
+  <img src="docs/screenshots/home-mobile.jpg" width="30%" alt="Поиск номера">
+  <img src="docs/screenshots/account-mobile.jpg" width="30%" alt="Поездки гостя">
+  <img src="docs/screenshots/admin-dashboard-mobile.jpg" width="30%" alt="Сводка сотрудника">
+</p>
+</details>
 
 ## Пользовательские контуры
 
@@ -158,7 +168,7 @@ Hotel Operations доступен по `/admin/` и проверяет прав�
 
 - серверные PHP-шаблоны;
 - HTML5, CSS3 и vanilla JavaScript;
-- Bootstrap-компоненты исходной темы;
+- меню, проверка дат и выбор услуг на стандартных браузерных API;
 - отдельный адаптивный слой публичного сайта и Hotel Operations;
 - клиентский перерасчёт корзины услуг с обязательной серверной проверкой.
 
@@ -311,7 +321,7 @@ Smoke-тест проверяет публичные страницы и вхо�
 ├── public/
 │   ├── account/                    # личный кабинет гостя
 │   ├── admin/                      # Hotel Operations
-│   ├── css/                        # стили приложения и темы
+│   ├── css/                        # стили витрины, кабинета и панели
 │   └── js/                         # клиентские сценарии
 ├── scripts/                        # запуск и smoke-тест
 ├── src/
